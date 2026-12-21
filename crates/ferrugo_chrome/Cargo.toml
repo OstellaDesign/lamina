@@ -1,0 +1,16 @@
+[package]
+name="ferrugo_chrome"
+version="0.1.0"
+edition="2024"
+publish=false
+license="GPL-3.0-or-later"
+
+[dependencies]
+eframe={ version="0.32.3",default-features=false }
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = { version = "0.6" }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi",
+    "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging",
+] }

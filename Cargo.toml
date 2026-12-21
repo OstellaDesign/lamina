@@ -1,0 +1,57 @@
+[package]
+name = "lamina"
+version = "0.1.0"
+edition = "2024"
+description = "A font comparison and outline inspection studio"
+default-run = "lamina"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/OstellaDesign/lamina"
+publish = false
+
+[package.metadata.armistice]
+identity = "ILLUMINATOR"
+display = "LAMINA"
+subtitle = "Type Studio"
+blurb = "Scrub between two typefaces, examine glyphs and spacing, compare revisions and export specimen sheets."
+
+[features]
+default = ["desktop"]
+desktop = ["dep:eframe", "dep:wgpu", "dep:rfd", "dep:tempfile", "dep:winresource", "dep:ferrugo_chrome"]
+
+[target.'cfg(not(windows))'.dependencies]
+eframe = { version = "0.32.3", default-features = false, features = ["glow", "x11", "wayland"], optional = true }
+
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.32.3", default-features = false, features = ["wgpu"], optional = true }
+wgpu = { version = "25", default-features = false, features = ["dx12", "wgsl"], optional = true }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = { version = "0.1", default-features = false, optional = true }
+
+[dependencies]
+crc32fast = "1"
+ferrugo_chrome = { path = "crates/ferrugo_chrome", optional = true }
+rustybuzz = "0.20"
+ttf-parser = "0.25"
+tiny-skia = "0.11"
+unicode-blocks = "0.1"
+png = "0.17.16"
+rfd = { version = "0.15", optional = true }
+tempfile = { version = "3", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[[bin]]
+name = "lamina"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[[bin]]
+name = "proof"
+path = "src/bin/proof.rs"
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+strip = "debuginfo"
