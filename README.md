@@ -1,4 +1,4 @@
-<a href="https://github.com/OstellaDesign/OstellaDesign/blob/main/gradus/illuminator.md"><img src="assets/lamina.png" width="72" height="72" alt="ILLUMINATOR · The Illuminator" align="right"></a>
+<a href="https://github.com/OstellaDesign/OstellaDesign/blob/main/gradus/illuminator.md"><img src="assets/lamina.png" width="72" height="72" alt="Lamina app icon" align="right"></a>
 
 # LAMINA
 
