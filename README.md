@@ -88,6 +88,10 @@ cargo test --locked --release
 cargo clippy --locked --all-targets -- -D warnings
 ```
 
+GitHub Actions runs `cargo test --locked --release` with the default desktop
+features on Windows x64 using Rust 1.100.1. The ignored stress tests below
+remain available for local runs.
+
 For the Windows executable, run the following in a fresh PowerShell session. The release build also remaps local build paths.
 
 ```powershell
