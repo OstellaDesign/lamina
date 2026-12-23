@@ -113,7 +113,7 @@ impl Chrome {
                     p.galley(origin, galley, color);
                     ink
                 };
-                let armistice = label(40., "ARMISTICE", Color32::from_rgb(193, 183, 177));
+                let armistice = label(40., "ARMISTICE", graphite::DIM);
                 let pillar = label(141., "FERRUGO", palette.copper);
                 let x = (armistice.right() + pillar.left()) * 0.5;
                 // A path keeps the midpoint even when it falls between pixels.
@@ -156,13 +156,13 @@ impl Chrome {
                             cell,
                             0.,
                             if i == 2 {
-                                Color32::from_rgb(155, 43, 64)
+                                color(chromatica::VULCANUM)
                             } else {
                                 palette.hover
                             },
                         );
                     }
-                    let ink = if hot { Color32::WHITE } else { palette.copper };
+                    let ink = if hot { palette.light } else { palette.copper };
                     // Water, earth, fire. Air replaces earth when maximized.
                     let center = cell.center();
                     let up = i == 2 || (i == 1 && maximized);

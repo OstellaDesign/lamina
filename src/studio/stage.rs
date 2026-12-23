@@ -161,7 +161,7 @@ impl View {
             prev = end;
         }
         for line in strokes {
-            p.line_segment(line, (1., Color32::from_rgb(178, 112, 41)));
+            p.line_segment(line, (1., PIGMENT[1]));
         }
         let mut hovered = None;
         let mouse = ui.input(|i| i.pointer.hover_pos());
@@ -240,7 +240,7 @@ impl Studio {
                 Align2::RIGHT_CENTER,
                 format!("{size:.0}"),
                 mono(10.5),
-                Color32::from_rgb(109, 105, 97),
+                color(c::OBOLUS),
             );
             if self.stage.guides {
                 p.line_segment(
@@ -248,7 +248,7 @@ impl Studio {
                         pos2(bounds.left(), baseline),
                         pos2(bounds.right(), baseline),
                     ],
-                    (0.7, Color32::from_rgb(215, 211, 201)),
+                    (0.7, color(c::ASPHODEL)),
                 );
             }
             for (i, run) in runs.iter().enumerate() {
@@ -350,8 +350,8 @@ impl Studio {
                 });
             } else {
                 ui.visuals_mut().override_text_color = Some(INK);
-                ui.visuals_mut().extreme_bg_color = Color32::from_rgb(235, 232, 222);
-                ui.visuals_mut().selection.bg_fill = Color32::from_rgb(197, 209, 238);
+                ui.visuals_mut().extreme_bg_color = PAPER_SHADE;
+                ui.visuals_mut().selection.bg_fill = color(c::STASIS);
                 ui.visuals_mut().selection.stroke = Stroke::new(1.0_f32, INK);
                 let resp = ui.add_sized(
                     [ui.available_width(), 34.],
@@ -361,9 +361,7 @@ impl Studio {
                         .text_color(INK)
                         .margin(Margin::symmetric(12, 2))
                         .vertical_align(Align::Center)
-                        .hint_text(
-                            RichText::new("Type a word or phrase…").color(Color32::from_gray(94)),
-                        ),
+                        .hint_text(RichText::new("Type a word or phrase…").color(color(c::OBOLUS))),
                 );
                 if resp.changed() {
                     self.stage.fit();
@@ -576,9 +574,9 @@ impl Studio {
                         }
                         last = y;
                         let ink = if name == "Base" {
-                            Color32::from_rgb(172, 168, 156)
+                            color(c::LIMEN)
                         } else {
-                            Color32::from_rgb(216, 212, 199)
+                            color(c::ARGENT)
                         };
                         p.line_segment(
                             [
@@ -602,7 +600,7 @@ impl Studio {
                                 },
                                 name,
                                 mono(10.),
-                                Color32::from_rgb(118, 117, 114),
+                                color(c::OBOLUS),
                             );
                         }
                     }
@@ -610,7 +608,7 @@ impl Studio {
                         for x in [origin.x, origin.x + em * traces[i].em()] {
                             p.line_segment(
                                 [pos2(x, clip.top()), pos2(x, clip.bottom())],
-                                (1., Color32::from_rgb(201, 195, 175)),
+                                (1., color(c::ASPHODEL)),
                             );
                         }
                     }
@@ -653,7 +651,7 @@ impl Studio {
                 Align2::RIGHT_CENTER
             };
             let color = if anatomy && i != self.side {
-                Color32::GRAY
+                color(c::OBOLUS)
             } else {
                 PIGMENT[i]
             };
@@ -702,7 +700,7 @@ impl Studio {
             let sx = seam.clamp(paper.left() + 1., paper.right() - 1.);
             p.line_segment(
                 [pos2(sx, paper.top() + 42.), pos2(sx, paper.bottom())],
-                (1.4, Color32::from_rgb(102, 98, 88)),
+                (1.4, color(c::OBOLUS)),
             );
             let c = pos2(
                 sx.clamp(paper.left() + 20., paper.right() - 20.),
@@ -790,8 +788,7 @@ impl Studio {
         let pill = |ui: &Ui, rect: Rect, key: &str, label: &str, selected: bool| {
             let resp = click(ui, rect, key);
             if selected || resp.hovered() {
-                ui.painter()
-                    .rect_filled(rect, 4., Color32::from_rgb(224, 219, 209));
+                ui.painter().rect_filled(rect, 4., color(c::ASPHODEL));
             }
             text(
                 ui,

@@ -41,9 +41,11 @@ struct Sheet {
     svg: String,
     pix: Option<Pixmap>,
 }
-const PAPER: [u8; 4] = [248, 246, 239, 255];
-const INK: [u8; 4] = [30, 33, 40, 255];
-const SUB: [u8; 4] = [86, 91, 103, 255];
+use ferrugo_chrome::chromatica::{self as c, rgba};
+
+const PAPER: [u8; 4] = rgba(c::LIGHT_INSTRUMENT_PANEL);
+const INK: [u8; 4] = rgba(c::LIGHT_INSTRUMENT_INK);
+const SUB: [u8; 4] = rgba(c::OBOLUS);
 fn hex(c: [u8; 4]) -> String {
     format!("#{:02x}{:02x}{:02x}", c[0], c[1], c[2])
 }
@@ -149,11 +151,7 @@ pub fn specimen(
     });
     for i in 0..2 {
         let top = 174. + i as f32 * 1075.;
-        let mark = if i == 0 {
-            [59, 91, 184, 255]
-        } else {
-            [164, 111, 12, 255]
-        };
+        let mark = [rgba(c::ACHERON), rgba(c::AURUM_IGNIS)][i];
         let f = fonts[i];
         let opt = &features[i];
         sheet.rect(104., top, 1592., 2., INK);
@@ -218,7 +216,7 @@ pub fn specimen(
         for (pair, size, y) in &runs {
             sheet.draw_line(&pair[i], 104., top + y, *size, INK);
         }
-        sheet.rect(104., top + 541., 1592., 2., [210, 207, 199, 255]);
+        sheet.rect(104., top + 541., 1592., 2., rgba(c::ASPHODEL));
     }
     sheet.rect(104., 2288., 1592., 2., INK);
     sheet.text(

@@ -1,6 +1,6 @@
 [package]
 name = "lamina"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "A font comparison and outline inspection studio"
 default-run = "lamina"
@@ -16,7 +16,7 @@ blurb = "Scrub between two typefaces, examine glyphs and spacing, compare revisi
 
 [features]
 default = ["desktop"]
-desktop = ["dep:eframe", "dep:wgpu", "dep:rfd", "dep:tempfile", "dep:winresource", "dep:ferrugo_chrome"]
+desktop = ["dep:eframe", "dep:wgpu", "dep:rfd", "dep:tempfile", "dep:winresource", "ferrugo_chrome/desktop"]
 
 [target.'cfg(not(windows))'.dependencies]
 eframe = { version = "0.32.3", default-features = false, features = ["glow", "x11", "wayland"], optional = true }
@@ -30,7 +30,7 @@ winresource = { version = "0.1", default-features = false, optional = true }
 
 [dependencies]
 crc32fast = "1"
-ferrugo_chrome = { path = "crates/ferrugo_chrome", optional = true }
+ferrugo_chrome = { path = "crates/ferrugo_chrome", default-features = false }
 rustybuzz = "0.20"
 ttf-parser = "0.25"
 tiny-skia = "0.11"

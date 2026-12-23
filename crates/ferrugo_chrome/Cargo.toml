@@ -5,12 +5,16 @@ edition="2024"
 publish=false
 license="GPL-3.0-or-later"
 
+[features]
+default = ["desktop"]
+desktop = ["dep:eframe", "dep:raw-window-handle", "dep:windows-sys"]
+
 [dependencies]
-eframe={ version="0.32.3",default-features=false }
+eframe={ version="0.32.3",default-features=false,optional=true }
 
 [target.'cfg(windows)'.dependencies]
-raw-window-handle = { version = "0.6" }
-windows-sys = { version = "0.61", features = [
+raw-window-handle = { version = "0.6", optional = true }
+windows-sys = { version = "0.61", optional = true, features = [
     "Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi",
     "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging",
 ] }

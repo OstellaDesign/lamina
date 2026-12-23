@@ -1,17 +1,15 @@
 use eframe::egui::*;
 pub const STAGE: Color32 = RECESSED;
-pub use ferrugo_chrome::{border, box_at, graphite::*, text, title};
+pub use ferrugo_chrome::{border, box_at, chromatica as c, color, graphite::*, scrim, text, title};
 #[cfg(windows)]
 pub const FRAME: ferrugo_chrome::Palette = ferrugo_chrome::Palette::studio([BLUE, GOLD], false);
-pub const PAPER: Color32 = Color32::from_rgb(246, 244, 237);
-pub const INK: Color32 = Color32::from_rgb(33, 36, 44);
-pub const BLUE: Color32 = Color32::from_rgb(90, 126, 230);
-pub const GOLD: Color32 = Color32::from_rgb(230, 194, 90);
-pub const ACC: [Color32; 2] = [Color32::from_rgb(151, 181, 255), GOLD];
-pub const PIGMENT: [Color32; 2] = [
-    Color32::from_rgb(48, 76, 151),
-    Color32::from_rgb(141, 91, 14),
-];
+pub const PAPER: Color32 = color(c::LIGHT_INSTRUMENT_PANEL);
+pub const PAPER_SHADE: Color32 = color(c::LIGHT_INSTRUMENT_SURFACE);
+pub const INK: Color32 = color(c::LIGHT_INSTRUMENT_INK);
+pub const BLUE: Color32 = color(c::FULMEN);
+pub const GOLD: Color32 = color(c::OPHANIM);
+pub const ACC: [Color32; 2] = [color(c::STASIS), GOLD];
+pub const PIGMENT: [Color32; 2] = [color(c::ACHERON), color(c::AURUM_IGNIS)];
 pub const LETTER: [&str; 2] = ["A", "B"];
 pub const UV: Rect = Rect::from_min_max(Pos2::ZERO, pos2(1., 1.));
 pub fn fonts(ctx: &Context) {
@@ -24,14 +22,7 @@ pub fn fonts(ctx: &Context) {
         ],
     );
     ctx.style_mut(|style| {
-        style.visuals = Visuals::dark();
-        style.visuals.window_fill = PANEL;
-        style.visuals.panel_fill = PANEL;
-        style.visuals.extreme_bg_color = STAGE;
-        style.visuals.window_stroke = Stroke::new(1.0_f32, LINE);
-        style.visuals.widgets.inactive.weak_bg_fill = SURFACE;
-        style.visuals.widgets.hovered.bg_stroke = Stroke::new(1.0_f32, ACTIVE);
-        style.visuals.override_text_color = Some(LIGHT);
+        style.visuals = ferrugo_chrome::dark_visuals(STAGE);
         style
             .text_styles
             .insert(TextStyle::Body, FontId::proportional(14.));
@@ -39,11 +30,6 @@ pub fn fonts(ctx: &Context) {
             .text_styles
             .insert(TextStyle::Button, FontId::proportional(14.));
         style.spacing.interact_size.y = 30.;
-        style.visuals.widgets.hovered.weak_bg_fill = HOVER;
-        style.visuals.widgets.active.weak_bg_fill = SELECTED;
-        style.visuals.widgets.active.bg_stroke = Stroke::new(1.0_f32, ACTIVE);
-        style.visuals.selection.bg_fill = SELECTED;
-        style.visuals.selection.stroke = Stroke::new(1.0_f32, LIGHT);
         style.spacing.button_padding = vec2(10., 5.);
         style.visuals.slider_trailing_fill = true;
         style.spacing.item_spacing = vec2(8., 8.);

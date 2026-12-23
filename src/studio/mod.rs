@@ -279,14 +279,7 @@ impl Studio {
         let export = box_at(r.right() - 180., mid - 17., 158., 34.);
         let res =
             click(ui, export, "export").on_hover_text("Export both fonts as SVG or PNG  ·  Ctrl+S");
-        ferrugo_chrome::primary(
-            ui,
-            export,
-            res.hovered(),
-            ACTIVE,
-            Color32::from_rgb(247, 213, 174),
-            5.,
-        );
+        ferrugo_chrome::primary(ui, export, res.hovered(), ACTIVE, color(c::ARGILLA), 5.);
         text(
             ui,
             export.center(),
@@ -477,7 +470,7 @@ impl Studio {
                 }
                 if ctx.input(|i| !i.raw.hovered_files.is_empty()) {
                     ui.painter()
-                        .rect_filled(r, 0., Color32::from_black_alpha(193));
+                        .rect_filled(r, 0., scrim(193));
                     if ctx.input(|i|matches!(i.raw.hovered_files.as_slice(),[f] if f.path.as_deref().is_some_and(picker::is_specimen))){
                         text(ui,r.center(),Align2::CENTER_CENTER,"Reopen specimen",title(26.),LIGHT);
                         return;
